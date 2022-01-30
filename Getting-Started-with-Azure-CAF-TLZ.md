@@ -1,5 +1,5 @@
 ## Introduction
-There are lots of content, this is a getting started guide to get your first CAF TLZ running in Azure.
+This is a getting started guide to get your first CAF TLZ running in Azure.
 
 ### What is Cloud Adoption Framework?
 To put it simply, it is a collection of concepts, tools, methods, and guides on designing an entire environment in Azure for an organization. [Read more](https://docs.microsoft.com/en-sg/azure/cloud-adoption-framework/overview).
@@ -19,7 +19,8 @@ There are 3 components that CAF TLZ implements for [terraform](https://learn.has
 
 > **Recap:** Terraform [Modules](https://learn.hashicorp.com/tutorials/terraform/module?in=terraform/modules) allow us to group resources together, define input variables that are used to change needed resource configuration parameters, define output variables that other resources or modules can use. Modules are basically like files with exposed input and output variables that facilitate reuse. 
 
-## 
+## Preparing Your Developer Machine
+... *to be continued*
 
 ## Resources
 
