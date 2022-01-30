@@ -1,6 +1,3 @@
-# Welcome
-This is HTX Public GitHub Page. 
-
 # In our Wiki
 
 ## Cloud
