@@ -1,8 +1,5 @@
-# Getting Started with Azure CAF TLZ
-
-There are lots of content, this is a getting started guide to get your first CAF TLZ running in Azure.
-
 ## Introduction
+There are lots of content, this is a getting started guide to get your first CAF TLZ running in Azure.
 
 ### What is Cloud Adoption Framework?
 To put it simply, it is a collection of concepts, tools, methods, and guides on designing an entire environment in Azure for an organization. [Read more](https://docs.microsoft.com/en-sg/azure/cloud-adoption-framework/overview).
