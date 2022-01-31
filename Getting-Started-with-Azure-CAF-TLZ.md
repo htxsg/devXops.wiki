@@ -82,7 +82,7 @@ git clone https://github.com/Azure/caf-terraform-landingzones-starter.git
 
 2. Launch VS Code. File -> Open -> *caf-terraform-landingzones-starter*
 
-3. click on the lower green Status bar and in the palette opening on the top of Visual Studio Code Window, select "**Open Folder in container**" or "**Reopen in container**". It will take some time. Observe the output from terminal, you should see the command prompt:
+3. click on the lower green Status bar and in the palette opening on the top of Visual Studio Code Window, select "**Open Folder in container**" or "**Reopen in container**". It will take some time. Observe the output from the terminal, you should see the command prompt. Execute the `ls` command:
 ```
 vscode@beb28d39a9ef:/tf/caf$ ls
 CHANGELOG.md        configuration  enterprise_scale  LICENSE    reference_implementations
@@ -127,7 +127,6 @@ vscode@beb28d39a9ef:/tf/caf$ az account show
     "type": "user"
   }
 }
-vscode@beb28d39a9ef:/tf/caf$ 
 ```
 
 5. If this is not the right subscription, modify it using the following command:
@@ -150,23 +149,26 @@ export caf_environment=contoso-demo
 
 ### 3.2 Level 0: Launchpad Landing Zone
 
-Deploy:
+1. Execute the following command to deploy the L0 landing zone:
 
-```bash
+```
 rover -lz /tf/caf/landingzones/caf_launchpad \
   -launchpad \
   -var-folder /tf/caf/configuration/${environment}/level0/launchpad \
   -parallelism 30 \
   -level level0 \
   -env ${caf_environment} \
-  -a [plan|apply|destroy]
+  -a apply
 ```
+
+2. Login to Azure portal to check what is deployed:
+
 
 ### 3.3 Level 1: Foundation Landing Zone
 
-Deploy:
+1. Execute
 
-```bash
+```
 rover -lz /tf/caf/landingzones/caf_solution/ \
   -tfstate caf_foundations.tfstate \
   -var-folder /tf/caf/configuration/${environment}/level1 \
@@ -176,11 +178,12 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -a [plan|apply|destroy]
 ```
 
+
 ### 3.4 Level 2 Landing Zone
 
 Deploy Shared Services:
 
-```bash
+```
 rover -lz /tf/caf/landingzones/caf_solution/ \
   -tfstate caf_shared_services.tfstate \
   -var-folder /tf/caf/configuration/${environment}/level2/shared_services \
@@ -192,7 +195,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 
 Deploy the networking hub:
 
-```bash
+```
 rover -lz /tf/caf/landingzones/caf_solution/ \
   -tfstate networking_hub.tfstate \
   -var-folder /tf/caf/configuration/${environment}/level2/networking/hub \
@@ -206,7 +209,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 
 Deploy an AKS landing zone:
 
-```bash
+```
 rover -lz /tf/caf/landingzones/caf_solution/ \
   -tfstate landing_zone_aks.tfstate \
   -var-folder /tf/caf/configuration/${environment}/level3/aks \
@@ -218,7 +221,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 
 Deploy an Azure App Service Environment landing zone:
 
-```bash
+```
 rover -lz /tf/caf/landingzones/caf_solution/ \
   -tfstate landing_zone_ase.tfstate \
   -var-folder /tf/caf/configuration/${environment}/level3/app_service \
@@ -228,7 +231,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -a [plan|apply|destroy]
 ```
 
-> Warning: this is time consuming.
+> Warning: this is time-consuming.
 
 ## 4. Resources
 
