@@ -162,6 +162,7 @@ rover -lz /tf/caf/landingzones/caf_launchpad \
 ```
 
 2. Login to Azure portal to check what is deployed:
+
 [[/images/Level-0-Resources.png|ALT TEXT]]
 
 ### 3.3 Level 1: Foundation Landing Zone
@@ -179,6 +180,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 ```
 
 2. Login to Azure portal to check what is deployed:
+
 [[/images/Level-1-Policy.png|ALT TEXT]]
 
 ### 3.4 Level 2 Landing Zone
@@ -195,6 +197,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -a apply
 ```
 2. Login to Azure portal to check what is deployed:
+
 [[/images/Level-2-Shared.png|ALT TEXT]]
 
 3. Deploy the networking hub:
@@ -210,6 +213,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 ```
 
 4. Login to Azure portal to check what is deployed:
+
 [[/images/Level-2-Network.png|ALT TEXT]]
 
 ### 3.5 Level 3 Landing Zone
@@ -227,40 +231,20 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 ```
 
 2. Login to Azure portal to check what is deployed:
+
 [[/images/Level-3-AKS.png|ALT TEXT]]
 
-3. Deploy an Azure App Service Environment landing zone:
 
-```
-rover -lz /tf/caf/landingzones/caf_solution/ \
-  -tfstate landing_zone_ase.tfstate \
-  -var-folder /tf/caf/configuration/${environment}/level3/app_service \
-  -parallelism 30 \
-  -level level3 \
-  -env ${caf_environment} \
-  -a apply
-```
+Congrats! You have sucessfully deployed the Demo CAF TLZ.
 
-4. Login to Azure portal to check what is deployed:
-[[/images/Level-3-App.png|ALT TEXT]]
-
-
-> Warning: this is time-consuming.
 
 ## 4. Clean Up
+
 Destroy what you have created.
 
 1. Destroy Level 3
 
 ```
-rover -lz /tf/caf/landingzones/caf_solution/ \
-  -tfstate landing_zone_ase.tfstate \
-  -var-folder /tf/caf/configuration/${environment}/level3/app_service \
-  -parallelism 30 \
-  -level level3 \
-  -env ${caf_environment} \
-  -a destroy
-
 rover -lz /tf/caf/landingzones/caf_solution/ \
   -tfstate landing_zone_aks.tfstate \
   -var-folder /tf/caf/configuration/${environment}/level3/aks \
