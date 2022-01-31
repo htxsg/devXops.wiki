@@ -19,7 +19,48 @@ There are 3 components that CAF TLZ implements for [terraform](https://learn.has
 
 > **Recap:** Terraform [Modules](https://learn.hashicorp.com/tutorials/terraform/module?in=terraform/modules) allow us to group resources together, define input variables that are used to change needed resource configuration parameters, define output variables that other resources or modules can use. Modules are basically like files with exposed input and output variables that facilitate reuse. 
 
-## Preparing Your Developer Machine
+## Deploying CAF TLZ
+
+The deployment to Azure is handled by a CAF TLZ component called Rover. Essentially IaC code goes from Dev to Rover, then Rover deploy Azure.
+
+### What is Rover?
+
+[Rover](https://github.com/aztfmod/rover) is a container image that contains the Terraform binary and scripts for deploying CAF LTZ to azure. See it as a wrapper for provisioning terraform infrastructure and managing terraform state. In the CI/CD parlance, the Rover container is instantiated as runner for deployment job. 
+
+
+### Developer Machine Pre-requsites
+
+You need an Azure subscription and the following installed on your developer machine:
+
+1. [Visual Studio Code](https://code.visualstudio.com/)
+2. [Docker Desktop](https://www.docker.com/products/docker-desktop)
+3. [Git](https://git-scm.com/downloads)
+
+
+### Remote Development in Containers
+
+Visual Studio Code has a neat extension call [Visual Studio Code Remote - Containers](https://code.visualstudio.com/docs/remote/containers) that let one run a Docker container as a development environment. We are going to use this extension to run the Rover container on your developer machine to push code to Azure.
+
+Install this extension with the following steps:
+1. Run the Docker Desktop application to start Docker. 
+2. Confirm Docker is running with the following command:
+```
+$ docker --version
+Docker version 20.10.5, build 55c4c88
+```
+3. Open Visual Studio Code
+4. Install the *Remote - Containers* extension
+
+![](https://code.visualstudio.com/assets/docs/remote/containers-tutorial/containers-extension.png)
+
+5. Check installation - you will see a new green Status bar item at the far left.
+
+![](https://code.visualstudio.com/assets/docs/remote/containers-tutorial/remote-status-bar.png)
+
+
+The above steps are taken from [VS Code Remote Containers Tutorial](https://code.visualstudio.com/docs/remote/containers-tutorial).
+
+## Deploying your first CAF TLZ
 ... *to be continued*
 
 ## Resources
