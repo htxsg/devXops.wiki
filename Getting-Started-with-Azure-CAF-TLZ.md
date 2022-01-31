@@ -19,6 +19,17 @@ There are 3 components that CAF TLZ implements for [terraform](https://learn.has
 
 > **Recap:** Terraform [Modules](https://learn.hashicorp.com/tutorials/terraform/module?in=terraform/modules) allow us to group resources together, define input variables that are used to change needed resource configuration parameters, define output variables that other resources or modules can use. Modules are basically like files with exposed input and output variables that facilitate reuse. 
 
+### 1.4 Landing Zone Levels
+
+Landing zones are divided into Levels to have clear segregation of responsibilities and minimize the impact of configuration errors. The levels are summarised below: 
+|Level|Description|
+|---|---|
+|Level 4|Manage the deployment of application itsef|
+|Level 3|Manage deployment of application's landing zone e.g. AS cluster and WAF|
+|Level 2|Manage **hub and spokes** and **shared services** e.g. backup, DR, Azure monitor, patch management|
+|Level 1|Manages security and compliance e.g. RBAC, Policies,etc|
+|Level 0|Bootstrap, create subscriptions, terraform state repository for all levels, service principals and managed identities|
+
 ## 2. Prepare Your Environment
 
 The deployment to Azure is handled by a CAF TLZ component called Rover. Essentially IaC code goes from Dev to Rover, then Rover deploys Azure.
@@ -128,7 +139,8 @@ az account set -s <subscription_name_OR_GUID>
 
 ## 3. Deploy Demo Environment
 
-The CAF TLZ start template comes with a **[Demo Environment](https://github.com/Azure/caf-terraform-landingzones-starter/tree/starter/configuration/demo)**. Perform the following steps to deploy Level 0-3 landing zones.
+The CAF TLZ starter template comes with a **[Demo Environment](https://github.com/Azure/caf-terraform-landingzones-starter/tree/starter/configuration/demo)**. Perform the following steps to deploy Level 0-3 landing zones.
+
 
 ### 3.1 Set Environment Variable
 ```
@@ -232,4 +244,5 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 **Others**
 - [Terraform Tutorial](https://learn.hashicorp.com/terraform?utm_source=terraform_io)
 - [How to Implement an Azure Landing Zone Using the Microsoft Cloud Adoption Framework](https://medium.com/the-factory-nl/how-to-implement-an-azure-landing-zone-using-the-microsoft-cloud-adoption-framework-caf-part-1-6ab66a305de6)
+- [Anatomy of a Landing Zone](https://medium.com/polarsquad/anatomy-of-a-landing-zone-part-ii-984ce99b2797)
 
