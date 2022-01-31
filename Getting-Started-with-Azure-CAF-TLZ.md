@@ -162,11 +162,11 @@ rover -lz /tf/caf/landingzones/caf_launchpad \
 ```
 
 2. Login to Azure portal to check what is deployed:
-
+[[/images/Level-0-Resources.png|ALT TEXT]]
 
 ### 3.3 Level 1: Foundation Landing Zone
 
-1. Execute
+1. Execute the following command to deploy the L1 landing zone:
 
 ```
 rover -lz /tf/caf/landingzones/caf_solution/ \
@@ -175,13 +175,15 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -parallelism 30 \
   -level level1 \
   -env ${caf_environment} \
-  -a [plan|apply|destroy]
+  -a apply
 ```
 
+2. Login to Azure portal to check what is deployed:
+[[/images/Level-1-Policy.png|ALT TEXT]]
 
 ### 3.4 Level 2 Landing Zone
 
-Deploy Shared Services:
+1. Deploy Shared Services:
 
 ```
 rover -lz /tf/caf/landingzones/caf_solution/ \
@@ -190,10 +192,12 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -parallelism 30 \
   -level level2 \
   -env ${caf_environment} \
-  -a [plan|apply|destroy]
+  -a apply
 ```
+2. Login to Azure portal to check what is deployed:
+[[/images/Level-2-Shared.png|ALT TEXT]]
 
-Deploy the networking hub:
+3. Deploy the networking hub:
 
 ```
 rover -lz /tf/caf/landingzones/caf_solution/ \
@@ -202,12 +206,15 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -parallelism 30 \
   -level level2 \
   -env ${caf_environment} \
-  -a [plan|apply|destroy]
+  -a apply
 ```
+
+4. Login to Azure portal to check what is deployed:
+[[/images/Level-2-Network.png|ALT TEXT]]
 
 ### 3.5 Level 3 Landing Zone
 
-Deploy an AKS landing zone:
+1. Deploy an AKS landing zone:
 
 ```
 rover -lz /tf/caf/landingzones/caf_solution/ \
@@ -216,10 +223,13 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -parallelism 30 \
   -level level3 \
   -env ${caf_environment} \
-  -a [plan|apply|destroy]
+  -a apply
 ```
 
-Deploy an Azure App Service Environment landing zone:
+2. Login to Azure portal to check what is deployed:
+[[/images/Level-3-AKS.png|ALT TEXT]]
+
+3. Deploy an Azure App Service Environment landing zone:
 
 ```
 rover -lz /tf/caf/landingzones/caf_solution/ \
@@ -228,12 +238,83 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
   -parallelism 30 \
   -level level3 \
   -env ${caf_environment} \
-  -a [plan|apply|destroy]
+  -a apply
 ```
+
+4. Login to Azure portal to check what is deployed:
+[[/images/Level-3-App.png|ALT TEXT]]
+
 
 > Warning: this is time-consuming.
 
-## 4. Resources
+## 4. Clean Up
+Destroy what you have created.
+
+1. Destroy Level 3
+
+```
+rover -lz /tf/caf/landingzones/caf_solution/ \
+  -tfstate landing_zone_ase.tfstate \
+  -var-folder /tf/caf/configuration/${environment}/level3/app_service \
+  -parallelism 30 \
+  -level level3 \
+  -env ${caf_environment} \
+  -a destroy
+
+rover -lz /tf/caf/landingzones/caf_solution/ \
+  -tfstate landing_zone_aks.tfstate \
+  -var-folder /tf/caf/configuration/${environment}/level3/aks \
+  -parallelism 30 \
+  -level level3 \
+  -env ${caf_environment} \
+  -a destroy
+```
+
+2. Destroy Level 2
+```
+rover -lz /tf/caf/landingzones/caf_solution/ \
+  -tfstate networking_hub.tfstate \
+  -var-folder /tf/caf/configuration/${environment}/level2/networking/hub \
+  -parallelism 30 \
+  -level level2 \
+  -env ${caf_environment} \
+  -a destroy
+
+rover -lz /tf/caf/landingzones/caf_solution/ \
+  -tfstate caf_shared_services.tfstate \
+  -var-folder /tf/caf/configuration/${environment}/level2/shared_services \
+  -parallelism 30 \
+  -level level2 \
+  -env ${caf_environment} \
+  -a destroy
+```
+
+
+3. Destroy Level 1
+```
+rover -lz /tf/caf/landingzones/caf_solution/ \
+  -tfstate caf_foundations.tfstate \
+  -var-folder /tf/caf/configuration/${environment}/level1 \
+  -parallelism 30 \
+  -level level1 \
+  -env ${caf_environment} \
+  -a destroy
+```
+
+
+4. Destroy Level 0
+```
+rover -lz /tf/caf/landingzones/caf_launchpad \
+  -launchpad \
+  -var-folder /tf/caf/configuration/${environment}/level0/launchpad \
+  -parallelism 30 \
+  -level level0 \
+  -env ${caf_environment} \
+  -a destroy
+```
+
+
+## 5. Resources
 
 **GitHub Repo**
 - https://github.com/Azure/caf-terraform-landingzones
