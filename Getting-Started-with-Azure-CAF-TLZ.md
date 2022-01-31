@@ -64,7 +64,7 @@ Docker version 20.10.5, build 55c4c88
 
 ![](https://code.visualstudio.com/assets/docs/remote/containers-tutorial/containers-extension.png)
 
-5. Check installation - you will see a new green Status bar item at the far left.
+5. Check installation - you will see a new green status bar item at the bottom left of VS Code.
 
 ![](https://code.visualstudio.com/assets/docs/remote/containers-tutorial/remote-status-bar.png)
 
@@ -82,7 +82,7 @@ git clone https://github.com/Azure/caf-terraform-landingzones-starter.git
 
 2. Launch VS Code. File -> Open -> *caf-terraform-landingzones-starter*
 
-3. click on the lower green Status bar and in the palette opening on the top of Visual Studio Code Window, select "**Open Folder in container**" or "**Reopen in container**". It will take some time. Observe the output from the terminal, you should see the command prompt. Execute the `ls` command:
+3. click on the bottom left green status bar and in the palette opening on the top of Visual Studio Code Window, select "**Open Folder in container**" or "**Reopen in container**". It will take some time. Observe the output from the terminal, you should see the command prompt. Execute the `ls` command:
 ```
 vscode@beb28d39a9ef:/tf/caf$ ls
 CHANGELOG.md        configuration  enterprise_scale  LICENSE    reference_implementations
@@ -235,7 +235,7 @@ rover -lz /tf/caf/landingzones/caf_solution/ \
 [[/images/Level-3-AKS.png|ALT TEXT]]
 
 
-Congrats! You have sucessfully deployed the Demo CAF TLZ.
+Congrats! You have successfully deployed the Demo CAF TLZ.
 
 
 ## 4. Clean Up
@@ -297,6 +297,9 @@ rover -lz /tf/caf/landingzones/caf_launchpad \
   -a destroy
 ```
 
+5. Go to Azure portal to delete any resource group that could be left dangling.
+
+6. On VS Code, click on the bottom green status bar and select 'Close Remote Connection'.
 
 ## 5. Resources
 
