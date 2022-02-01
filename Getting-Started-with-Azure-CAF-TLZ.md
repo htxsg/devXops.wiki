@@ -36,7 +36,7 @@ The deployment to Azure is handled by a CAF TLZ component called Rover. Essentia
 
 ### 2.1 What is Rover?
 
-[Rover](https://github.com/aztfmod/rover) is a container image that contains the Terraform binary and scripts for deploying CAF LTZ to azure. See it as a wrapper for provisioning terraform infrastructure and managing terraform state. In the CI/CD parlance, the Rover container is instantiated as a runner for the deployment job. 
+[Rover](https://github.com/aztfmod/rover) is a container image that contains the Terraform binary and scripts for deploying CAF LTZ to Azure. See it as a wrapper for provisioning terraform infrastructure and managing terraform state. In the CI/CD parlance, the Rover container is instantiated as a runner for the deployment job. 
 
 
 ### 2.2 Developer Machine Pre-requsites
@@ -50,7 +50,7 @@ You need an Azure subscription and the following installed on your developer mac
 
 ### 2.3 Remote Development in Containers
 
-Visual Studio Code has a neat extension call [Visual Studio Code Remote - Containers](https://code.visualstudio.com/docs/remote/containers) that let one run a Docker container as a development environment. We are going to use this extension to run the Rover container on your developer machine to push code to Azure.
+Visual Studio Code has a neat extension named [Visual Studio Code Remote - Containers](https://code.visualstudio.com/docs/remote/containers) that allows one run a Docker container as a development environment. We are going to use this extension to run the Rover container on your developer machine to push code to Azure.
 
 Install this extension with the following steps:
 1. Run the Docker Desktop application to start Docker. 
@@ -299,7 +299,7 @@ rover -lz /tf/caf/landingzones/caf_launchpad \
 
 5. Go to Azure portal to delete any resource group that could be left dangling.
 
-6. On VS Code, click on the bottom green status bar and select 'Close Remote Connection'.
+6. On VS Code, click on the bottom green status bar and select `Close Remote Connection`.
 
 ## 5. Resources
 
