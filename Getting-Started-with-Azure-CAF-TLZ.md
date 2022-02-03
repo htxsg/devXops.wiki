@@ -5,7 +5,7 @@ This is a getting started guide to get your first CAF TLZ running in Azure.
 To put it simply, it is a collection of concepts, tools, methods, and guides on designing an entire environment in Azure for an organization. [Read more](https://docs.microsoft.com/en-sg/azure/cloud-adoption-framework/overview).
 
 ### 1.2 CAF Enterprise-Scale Landing Zone
-For a small-scale setup, we can jump into Azure and start creating our VNETs, subnets for our multi-tier networks, add on a key vault, incorporate some policy and continue to refractor as we grow. However, it can be a mess over time. Enterprise Scale Landing Zone is part CAF, it let us design the enterprise environment structurally from the start. [Read more](https://docs.microsoft.com/en-sg/azure/cloud-adoption-framework/ready/landing-zone/).
+For a small-scale setup, we can jump into Azure and start creating our VNETs, subnets for our multi-tier networks, add on key vaults, incorporate some policies and continue to refractor as we grow. However, it can be a mess over time. Enterprise Scale Landing Zone is part of CAF, it let us design the enterprise environment structurally from the start. [Read more](https://docs.microsoft.com/en-sg/azure/cloud-adoption-framework/ready/landing-zone/).
 
 ### 1.3 CAF for Azure Terraform landing zones
 CAF TLZ essentially turns the landing zone design into Terraform IaC (infra-as-code). Go to [CAF Terraform Landingzones](https://github.com/Azure/caf-terraform-landingzones) readme for the overview. 
@@ -32,7 +32,7 @@ Landing zones are divided into Levels to have clear segregation of responsibilit
 
 ## 2. Prepare Your Environment
 
-The deployment to Azure is handled by a CAF TLZ component called Rover. Essentially IaC code goes from Dev to Rover, then Rover deploys Azure.
+The deployment to Azure is handled by a CAF TLZ component called Rover. Essentially IaC code goes from Dev to Rover, then Rover deploys to Azure.
 
 ### 2.1 What is Rover?
 
@@ -50,7 +50,7 @@ You need an Azure subscription and the following installed on your developer mac
 
 ### 2.3 Remote Development in Containers
 
-Visual Studio Code has a neat extension named [Visual Studio Code Remote - Containers](https://code.visualstudio.com/docs/remote/containers) that allows one run a Docker container as a development environment. We are going to use this extension to run the Rover container on your developer machine to push code to Azure.
+Visual Studio Code has a neat extension named [Visual Studio Code Remote - Containers](https://code.visualstudio.com/docs/remote/containers) that allows one to run a Docker container as a development environment. We are going to use this extension to run the Rover container on your developer machine to push code to Azure.
 
 Install this extension with the following steps:
 1. Run the Docker Desktop application to start Docker. 
@@ -82,7 +82,7 @@ git clone https://github.com/Azure/caf-terraform-landingzones-starter.git
 
 2. Launch VS Code. File -> Open -> *caf-terraform-landingzones-starter*
 
-3. click on the bottom left green status bar and in the palette opening on the top of Visual Studio Code Window, select "**Open Folder in container**" or "**Reopen in container**". It will take some time. Observe the output from the terminal, you should see the command prompt. Execute the `ls` command:
+3. click on the bottom left green status bar; and in the palette opening on the top of Visual Studio Code Window, select `Open Folder in container` or `Reopen in container`. It will take some time. Observe the output from the terminal, you should see the command prompt. Execute the `ls` command:
 ```
 vscode@beb28d39a9ef:/tf/caf$ ls
 CHANGELOG.md        configuration  enterprise_scale  LICENSE    reference_implementations
