@@ -6,11 +6,68 @@ All cloud team gets a standard issue of either a M1 Mac 16" or M1 Mac 13" develo
 
 # Software
 
+## Essentials: Xcode, Homebrew & Python
+These are the top 3 tools that are essential for development on a Mac.
+
+1. Download [Xcode](https://developer.apple.com/xcode/). Installation will take awhile.
+
+2. We need a package manager. Install [Homebew](https://brew.sh). Let's test out homebrew by install wget.
+- Install wget:
+```
+% /opt/homebrew/bin/brew install wget
+Running `brew update --preinstall`...
+==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
+  https://github.com/Homebrew/brew#donations
+...
+```
+
+- Use wget to get webpage from Google:
+```
+% % /opt/homebrew/Cellar/wget/1.21.3/bin/wget www.google.com
+--2022-04-30 11:00:52--  http://www.google.com/
+Resolving www.google.com (www.google.com)... 142.251.10.104, 142.251.10.105, 142.251.10.103, ...
+Connecting to www.google.com (www.google.com)|142.251.10.104|:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘index.html’
+
+index.html              [ <=>                ]  15.77K  --.-KB/s    in 0.01s   
+
+2022-04-30 11:00:52 (1.37 MB/s) - ‘index.html’ saved [16149]
+```
+- Great. Its all good. Remember to `rm index.html`.
+
+3. It is always useful to have python. One run python in docker or jupyter Notebook, but the most convenient is to have it available in shell. Download and install [Python 3](https://www.python.org/downloads/macos/). After installation, I did a quick verification on where is python installed and check if I can run `python3` from home directory:
+```
+% whereis python3 
+python3: /usr/bin/python3 /Library/Frameworks/Python.framework/Versions/3.10/share/man/man1/python3.1
+
+% python3    
+Python 3.10.4 (v3.10.4:9d38120e33, Mar 23 2022, 17:29:05) [Clang 13.0.0 (clang-1300.0.29.30)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 1+1
+2
+>>> ^D
+% 
+```
+
+4. Add Homebrew to PATH to save some typing.
+
+```
+% cd
+% ls -ad .z*
+.zprofile	.zsh_history	.zsh_sessions
+```
+
+
 ## Software Development Tools
 1. First stop will be [VS Code](https://code.visualstudio.com/download). 
 2. Git
 3. [Docker Desktop](https://www.docker.com/get-started/)
-4. Xcode
+4. AWS
+5. Azure
+
+
 
 ## Collaboration Tools
 1. Google Chrome when Safari doesn't work for every site.
@@ -20,8 +77,11 @@ All cloud team gets a standard issue of either a M1 Mac 16" or M1 Mac 13" develo
 ## Software to Up your Developer Game
 1. I like to have more than one text editor. My favourite alternative to VSCode is [Sublime](https://www.sublimetext.com), [Atom](https://atom.io) is pretty okay too.
 
-2. (Postman)[https://www.postman.com/downloads/] is a great tool when you need to test APIS calls
+2. [SourceTree](https://www.sourcetreeapp.com) is an essential tool when you get into some kind of code merging hell.
 
+3. [Postman](https://www.postman.com/downloads/) is a great tool when you need to test APIS calls
+
+4. As a Hacker Burp Suite from PortSwigger is a must have. Its also really great for troubelshooting. Download the free [Community Edition](https://portswigger.net/burp/communitydownload)
 
 ## Other Hacks
 
