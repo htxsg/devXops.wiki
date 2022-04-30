@@ -52,13 +52,26 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 
 4. Add Homebrew to PATH to save some typing.
-
+- look for profile file for the default mac's .zsh shell in your home directory:
 ```
 % cd
 % ls -ad .z*
 .zprofile	.zsh_history	.zsh_sessions
 ```
 
+- edit .zprofile file to add /opt/homebrew/bin path. I'm a `vi` guy:
+```
+% vi .zprofile
+# Setting PATH for Python 3.10
+# The original version is saved in .zprofile.pysave
+PATH="/Library/Frameworks/Python.framework/Versions/3.10/bin:/opt/homebrew/bin:${PATH}"
+export PATH
+```
+- re-launch shell and check if path its there:
+```
+% echo $PATH
+/Library/Frameworks/Python.framework/Versions/3.10/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+```
 5. Finally install Git using Homebrew
 ```
 % brew install git
@@ -66,12 +79,23 @@ Type "help", "copyright", "credits" or "license" for more information.
 git version 2.32.0 (Apple Git-132)
 ```
 
-## Software Development Tools
-1. First stop will be [VS Code](https://code.visualstudio.com/download). 
-2. [Docker Desktop](https://www.docker.com/get-started/)
-3. AWS
-4. Azure
-
+## Software Development Tools for Cloud
+Let's install all the software:
+1. First stop, download [VS Code](https://code.visualstudio.com/download). 
+2. Get [Docker Desktop](https://www.docker.com/get-started/).
+3. Install [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
+4. Install [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-macos):
+```
+% brew update && brew install azure-cli
+% az --version | more
+```
+5. Install [Terraform](https://www.terraform.io/downloads):
+```
+% brew install hashicorp/tap/terraform
+% terraform -version
+Terraform v1.1.9
+on darwin_arm64
+```
 
 
 ## Collaboration Tools
@@ -84,9 +108,9 @@ git version 2.32.0 (Apple Git-132)
 
 2. [SourceTree](https://www.sourcetreeapp.com) is an essential tool when you get into some kind of code merging hell.
 
-3. [Postman](https://www.postman.com/downloads/) is a great tool when you need to test APIS calls
+3. [Postman](https://www.postman.com/downloads/) is a great tool when you need to test API calls.
 
-4. As a Hacker Burp Suite from PortSwigger is a must have. Its also really great for troubelshooting. Download the free [Community Edition](https://portswigger.net/burp/communitydownload)
+4. As a Hacker Burp Suite from PortSwigger is a must have. Its also really great for troubelshooting. Download the free [Community Edition](https://portswigger.net/burp/communitydownload).
 
 ## Other Hacks
 
