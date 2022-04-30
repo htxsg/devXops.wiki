@@ -6,7 +6,7 @@ All cloud team gets a standard issue of either a M1 Mac 16" or M1 Mac 13" develo
 
 # Software
 
-## Essentials: Xcode, Homebrew & Python
+## Essentials: Xcode, Homebrew, Python & Git
 These are the top 3 tools that are essential for development on a Mac.
 
 1. Download [Xcode](https://developer.apple.com/xcode/). Installation will take awhile.
@@ -59,13 +59,18 @@ Type "help", "copyright", "credits" or "license" for more information.
 .zprofile	.zsh_history	.zsh_sessions
 ```
 
+5. Finally install Git using Homebrew
+```
+% brew install git
+% git --version
+git version 2.32.0 (Apple Git-132)
+```
 
 ## Software Development Tools
 1. First stop will be [VS Code](https://code.visualstudio.com/download). 
-2. Git
-3. [Docker Desktop](https://www.docker.com/get-started/)
-4. AWS
-5. Azure
+2. [Docker Desktop](https://www.docker.com/get-started/)
+3. AWS
+4. Azure
 
 
 
