@@ -2,16 +2,16 @@
 
 All cloud team gets a standard issue of either a M1 Mac 16" or M1 Mac 13" developer machine. Getting one's machine up can be a chore, here's a guide on software one need before getting productive.
 
-> 16" or 13" will be the first question to answer. I already have a 13" Mac, so I'd opted for the 16", it really good to have a bigger screen and not needing to plug into a screen. The 16" is heavy, but it has more ports and larger battery. Both models as amazing long battery life and the M1 chip doesn't heat up, really comfortable on the lap.
+> 16" or 13" will be the first question to answer. I already have a 13" Mac, so I'd opted for the 16", it really good to have a bigger screen and not needing to plug into a screen. The 16" is heavy, but it has more ports and a larger battery. Both models as amazing long battery life and the M1 chip doesn't heat up, really comfortable on the lap.
 
 # Software
 
 ## Essentials: Xcode, Homebrew, Python & Git
 These are the top 3 tools that are essential for development on a Mac.
 
-1. Download [Xcode](https://developer.apple.com/xcode/). Installation will take awhile.
+1. Download [Xcode](https://developer.apple.com/xcode/). The installation will take a while.
 
-2. We need a package manager. Install [Homebew](https://brew.sh). Let's test out homebrew by install wget.
+2. We need a package manager. Install [Homebew](https://brew.sh). Let's test out homebrew by installing wget.
 - Install wget:
 ```
 % /opt/homebrew/bin/brew install wget
@@ -35,9 +35,9 @@ index.html              [ <=>                ]  15.77K  --.-KB/s    in 0.01s
 
 2022-04-30 11:00:52 (1.37 MB/s) - ‘index.html’ saved [16149]
 ```
-- Great. Its all good. Remember to `rm index.html`.
+- Great. It is all good. Remember to `rm index.html`.
 
-3. It is always useful to have python. One run python in docker or jupyter Notebook, but the most convenient is to have it available in shell. Download and install [Python 3](https://www.python.org/downloads/macos/). After installation, I did a quick verification on where is python installed and check if I can run `python3` from home directory:
+3. It is always useful to have python. One can run python in docker or jupyter Notebook, but the most convenient is to have it available in shell. Download and install [Python 3](https://www.python.org/downloads/macos/). After installation, I did a quick verification on where is python installed and checked if I can run `python3` from home directory:
 ```
 % whereis python3 
 python3: /usr/bin/python3 /Library/Frameworks/Python.framework/Versions/3.10/share/man/man1/python3.1
@@ -67,7 +67,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 PATH="/Library/Frameworks/Python.framework/Versions/3.10/bin:/opt/homebrew/bin:${PATH}"
 export PATH
 ```
-- re-launch shell and check if path its there:
+- re-launch shell and check if path is added:
 ```
 % echo $PATH
 /Library/Frameworks/Python.framework/Versions/3.10/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
@@ -110,11 +110,11 @@ on darwin_arm64
 
 3. [Postman](https://www.postman.com/downloads/) is a great tool when you need to test API calls.
 
-4. As a Hacker Burp Suite from PortSwigger is a must have. Its also really great for troubelshooting. Download the free [Community Edition](https://portswigger.net/burp/communitydownload).
+4. As a Hacker Burp Suite from PortSwigger is a must-have. It is also really great for troubelshooting. Download the free [Community Edition](https://portswigger.net/burp/communitydownload).
 
 ## Other Hacks
 
 ### Use the developer tools in the Develop menu in Safari on Mac
-If you don’t see the **Develop** menu in the menu bar, choose Safari > Preferences, click Advanced, then select “Show Develop menu in menu bar.”. The checkbox was right as the bottom at the point of writing.
+If you don’t see the **Develop** menu in the menu bar, choose Safari > Preferences, click Advanced, then select “Show Develop menu in menu bar.”. The checkbox was right at the bottom at the point of writing.
 
 
