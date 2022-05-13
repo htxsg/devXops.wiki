@@ -112,6 +112,8 @@ on darwin_arm64
 
 4. As a Hacker Burp Suite from PortSwigger is a must-have. It is also really great for troubelshooting. Download the free [Community Edition](https://portswigger.net/burp/communitydownload).
 
+5. [NPM and NodeJS](https://nodejs.org/en/download/) to build Javascript frontend and backend solutions.
+
 ## Other Hacks
 
 ### Use the developer tools in the Develop menu in Safari on Mac
